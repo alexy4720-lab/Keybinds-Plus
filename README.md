@@ -1,2 +1,2 @@
-# Custom_Keybinds2
+# Keybinds-Plus
 Custom Keybinds adapted for Geometry Dash 2.2091 and Geode v6.1.0
