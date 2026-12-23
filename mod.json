@@ -9,8 +9,8 @@
 	"version": "v2.2.2",
 	"id": "geode.keybinds-plus",
 	"name": "Keybinds Plus ",
-	"developer": "Geode Team",
-	"description": "Custom vanilla keybind support for Geode",
+	"developer": "Geode Team, Alexy4720-lab",
+	"description": "Expanded customizable keybind support for Geometry Dash on Geode",
 	"links": {
 		"source": "https://github.com/geode-sdk/CustomKeybinds"
 	},
