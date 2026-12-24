@@ -1,5 +1,27 @@
-# Custom Keybinds
+#Keybinds Plus
 
-Adds support for customizing keybinds in the editor and while playing.
+Customize your Geometry Dash controls your way!
 
-> This mod used to be required for other mods with custom keybindings to work, but since 2.208 this mod is only required if you want to customize **vanilla keybindings** (the keybindings in the editor and while playing)
+Keybinds Plus allows you to customize keyboard controls in Geometry Dash, giving you more flexibility and control over your gameplay.
+
+Features
+
+- Customize Player 1 keybinds.
+- Customize Player 2 keybinds.
+- Use keyboard keys for mouse click actions.
+- Customize pause and resume controls.
+
+Compatibility
+
+- Geometry Dash 2.2091
+- Geode 6.1.0
+- Android64
+
+Credits
+
+- Geode Team: For developing and maintaining the Geode mod loader and SDK.
+- Geode CustomKeybinds: Original project that served as the foundation for Keybinds Plus.
+
+Developed and maintained by alexy4720-lab.
+
+Keybinds Plus is an independent project and is not affiliated with the original developers.
