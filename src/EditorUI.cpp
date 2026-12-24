@@ -2,6 +2,7 @@
 #include <Geode/modify/EditorUI.hpp>
 #include <Geode/modify/EditorPauseLayer.hpp>
 #include <Geode/ui/GeodeUI.hpp>
+#include <Geode/cocos/robtop/keyboard_dispatcher/CCKeyboardDispatcher.h>
 
 using namespace geode::prelude;
 
@@ -263,7 +264,7 @@ struct $modify(EditorUI) {
                 }
                 return ListenerResult::Propagate;
             });
-         });
+        });
 
         return true;
     }
@@ -278,14 +279,22 @@ struct $modify(EditorUI) {
 
     // popups are frequently in use, and we don't want keybinds to interfere with them
     bool isTopLevel() {
-        if (CCIMEDispatcher::sharedDispatcher()->hasDelegate()) return false;
+        if (CCIMEDispatcher::sharedDispatcher()->hasDelegate())
+            return false;
 
-        if (auto handler = static_cast<CCKeyboardHandler*>(CCKeyboardDispatcher::get()->m_pDelegates->lastObject())) {
-            // fix the pointer for comparison
-            return static_cast<CCKeyboardDelegate*>(this) == handler->m_pDelegate;
-        }
+        auto dispatcher = CCKeyboardDispatcher::get();
 
-        return true;
+        if (!dispatcher || !dispatcher->m_pHandlers)
+            return true;
+
+        auto handler = static_cast<CCKeyboardHandler*>(
+            dispatcher->m_pHandlers->lastObject()
+        );
+
+        if (!handler)
+            return true;
+
+        return static_cast<CCKeyboardDelegate*>(this) == handler->getDelegate();
     }
 
     void defineKeybind(std::string id, CopyableFunction<bool(bool, bool, double)> callback) {
@@ -357,6 +366,7 @@ struct $modify(EditorUI) {
             EditorUI::keyDown(key, timestamp);
         }
     }
+
     void keyUp(enumKeyCodes key, double timestamp) {
         if (s_allowPassThrough) {
             s_allowPassThrough = false;
