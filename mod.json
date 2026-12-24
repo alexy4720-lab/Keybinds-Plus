@@ -6,11 +6,11 @@
 		"mac": "2.2081",
 		"ios": "2.2081"
 	},
-	"version": "v2.2.2",
+	"version": "v1.0.0",
 	"id": "geode.keybinds-plus",
 	"name": "Keybinds Plus ",
 	"developer": "Geode Team, Alexy4720-lab",
-	"description": "Expanded customizable keybind support for Geometry Dash on Geode",
+	"description": "Expanded customizable keybind support for Geometry Dash on Geode, this is a Custom Keybinds adapted to 2.2091 version",
 	"links": {
 		"source": "https://github.com/geode-sdk/CustomKeybinds"
 	},
