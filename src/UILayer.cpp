@@ -5,10 +5,27 @@
 #include <Geode/binding/PlayLayer.hpp>
 #include <Geode/modify/UILayer.hpp>
 #include <Geode/modify/PauseLayer.hpp>
+#include <Geode/modify/CCKeyboardDispatcher.hpp>
 #include <Geode/ui/SimpleAxisLayout.hpp>
 #include <Geode/utils/cocos.hpp>
 
 using namespace geode::prelude;
+
+struct $modify(CCKeyboardDispatcher) {
+    bool dispatchKeyboardMSG(
+        enumKeyCodes key,
+        bool isKeyDown,
+        bool isKeyRepeat,
+        double timestamp
+    ) {
+        return CCKeyboardDispatcher::dispatchKeyboardMSG(
+            key,
+            isKeyDown,
+            isKeyRepeat,
+            timestamp
+        );
+    }
+};
 
 static void addBindSprites(CCNodeRGBA* target, const char* action) {
     if (target == nullptr) return;
@@ -107,10 +124,6 @@ struct $modify(PauseLayer) {
 };
 
 struct $modify(UILayer) {
-    static void onModify(auto& self) {
-        (void)self.setHookPriority("UILayer::handleKeypress", Priority::Late);
-    }
-
     static inline int platformButton() {
         return 1;
     }
@@ -328,10 +341,4 @@ struct $modify(UILayer) {
     }
 
     static inline bool allowKeyDownThrough = false;
-    void handleKeypress(cocos2d::enumKeyCodes key, bool down, double timestamp) {
-        if (key == enumKeyCodes::KEY_Escape || allowKeyDownThrough) {
-            UILayer::handleKeypress(key, down, timestamp);
-            allowKeyDownThrough = false;
-        }
-    }
 };
