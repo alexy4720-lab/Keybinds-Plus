@@ -18,6 +18,11 @@ jobs:
         uses: geode-sdk/build-geode-mod@main
         with:
           target: Android64
+          
+          - name: Find generated keyboard binding
+        if: always()
+        run: |
+          find build/bindings -iname '*CCKeyboardDispatcher*' -print
 
       - name: Upload generated keyboard binding
         if: always()
