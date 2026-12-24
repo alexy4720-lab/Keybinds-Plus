@@ -19,6 +19,14 @@ jobs:
         uses: geode-sdk/build-geode-mod@main
         with:
           target: Android64
+          
+          - name: Upload generated keyboard binding
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Keyboard-Dispatcher-Binding
+          path: build/bindings/bindings/Geode/modify/CCKeyboardDispatcher.hpp
+          if-no-files-found: warn
 
       - name: Upload build
         uses: actions/upload-artifact@v7
